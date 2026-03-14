@@ -34,64 +34,64 @@ const LOGO_OPTIONS = [
 
 const THEMES: ThemeConfig[] = [
   {
-    id: 'gold',
-    name: 'الذهبي الفاخر',
-    primaryColor: '#fbbf24',
-    accentColor: '#d97706',
-    bgGradient: 'from-zinc-900 to-black',
-    textColor: '#ffffff',
-    secondaryTextColor: '#a1a1aa',
-    badgeBg: 'bg-amber-500/10'
+    id: 'al-tajer-default',
+    name: 'التاجر الرقمي',
+    primaryColor: '#2563EB',
+    accentColor: '#1D4ED8',
+    bgGradient: 'from-white to-slate-50',
+    textColor: '#0F172A',
+    secondaryTextColor: '#4B5563',
+    badgeBg: 'bg-blue-500/10'
   },
   {
-    id: 'emerald',
-    name: 'الأخضر الاستثماري',
-    primaryColor: '#10b981',
+    id: 'mint-fresh',
+    name: 'النعناع المنعش',
+    primaryColor: '#10B981',
     accentColor: '#059669',
-    bgGradient: 'from-emerald-950 to-zinc-950',
-    textColor: '#ffffff',
-    secondaryTextColor: '#d1fae5',
-    badgeBg: 'bg-emerald-500/20'
+    bgGradient: 'from-white to-emerald-50',
+    textColor: '#0F172A',
+    secondaryTextColor: '#4B5563',
+    badgeBg: 'bg-emerald-500/10'
   },
   {
-    id: 'ocean',
-    name: 'الأزرق العميق',
-    primaryColor: '#0ea5e9',
-    accentColor: '#0284c7',
-    bgGradient: 'from-blue-950 via-slate-950 to-black',
-    textColor: '#ffffff',
-    secondaryTextColor: '#bae6fd',
+    id: 'purple-soft',
+    name: 'الأرجواني الهادئ',
+    primaryColor: '#8B5CF6',
+    accentColor: '#7C3AED',
+    bgGradient: 'from-white to-violet-50',
+    textColor: '#0F172A',
+    secondaryTextColor: '#4B5563',
+    badgeBg: 'bg-violet-500/10'
+  },
+  {
+    id: 'orange-alert',
+    name: 'البرتقالي الحيوي',
+    primaryColor: '#F97316',
+    accentColor: '#EA580C',
+    bgGradient: 'from-white to-orange-50',
+    textColor: '#0F172A',
+    secondaryTextColor: '#4B5563',
+    badgeBg: 'bg-orange-500/10'
+  },
+  {
+    id: 'slate-professional',
+    name: 'الاحترافي',
+    primaryColor: '#475569',
+    accentColor: '#334155',
+    bgGradient: 'from-white to-slate-100',
+    textColor: '#0F172A',
+    secondaryTextColor: '#4B5563',
+    badgeBg: 'bg-slate-500/10'
+  },
+  {
+    id: 'dark-elegant',
+    name: 'الأنيق الداكن',
+    primaryColor: '#2563EB',
+    accentColor: '#1D4ED8',
+    bgGradient: 'from-slate-900 to-slate-950',
+    textColor: '#FFFFFF',
+    secondaryTextColor: '#CBD5E1',
     badgeBg: 'bg-blue-500/20'
-  },
-  {
-    id: 'royal',
-    name: 'الأرجواني الملكي',
-    primaryColor: '#8b5cf6',
-    accentColor: '#7c3aed',
-    bgGradient: 'from-indigo-950 to-zinc-950',
-    textColor: '#ffffff',
-    secondaryTextColor: '#ddd6fe',
-    badgeBg: 'bg-violet-500/20'
-  },
-  {
-    id: 'sunset',
-    name: 'غروب الأداء',
-    primaryColor: '#f97316',
-    accentColor: '#ea580c',
-    bgGradient: 'from-orange-950 via-red-950 to-purple-950',
-    textColor: '#ffffff',
-    secondaryTextColor: '#fed7aa',
-    badgeBg: 'bg-orange-500/20'
-  },
-  {
-    id: 'platinum',
-    name: 'البلاتينيوم',
-    primaryColor: '#e5e7eb',
-    accentColor: '#9ca3af',
-    bgGradient: 'from-gray-900 via-slate-900 to-zinc-950',
-    textColor: '#ffffff',
-    secondaryTextColor: '#d1d5db',
-    badgeBg: 'bg-gray-500/20'
   }
 ];
 
@@ -458,75 +458,89 @@ const App: React.FC = () => {
             className={`slide-canvas bg-gradient-to-br ${currentTheme.bgGradient}`}
             style={{ direction: 'rtl' }}
           >
+            {/* Subtle Background Pattern */}
+            <div className="bg-pattern" />
+
             {/* Background Image Layer */}
             {currentSlide?.backgroundImage && (
               <div
                 className="slide-bg-layer"
                 style={{
-                  opacity: currentSlide.bgOpacity ?? 0.15,
-                  transform: `scale(${currentSlide.bgScale ?? 1.1})`
+                  opacity: currentSlide.bgOpacity ?? 0.12,
+                  transform: `scale(${currentSlide.bgScale ?? 1.05})`
                 }}
               >
                 <img src={currentSlide.backgroundImage} className="slide-bg-image" alt="Background" />
               </div>
             )}
 
-            {/* Cinematic Lighting */}
-            <div className="lighting-effect" style={{ backgroundColor: currentTheme.primaryColor }} />
+            {/* Soft Gradient Orbs */}
+            <div className="gradient-orb gradient-orb-1" style={{ backgroundColor: currentTheme.primaryColor }} />
+            <div className="gradient-orb gradient-orb-2" style={{ backgroundColor: currentTheme.accentColor }} />
 
             {/* Branding Header */}
             <div className="branding-section">
-              <div className="branding-card">
+              <div className="branding-card-modern">
                 {currentSlide?.logo ? (
-                  <img src={currentSlide.logo} alt="Logo" className="slide-logo" />
+                  <img src={currentSlide.logo} alt="Logo" className="slide-logo-modern" />
                 ) : (
-                  <div className="branding-text-container">
-                    <div className="branding-title">المستثمر</div>
-                    <div className="branding-subtitle" style={{ color: currentTheme.primaryColor }}>Premium Insights</div>
+                  <div className="branding-text-container-modern">
+                    <div className="branding-title-modern">التاجر</div>
+                    <div className="branding-subtitle-modern" style={{ color: currentTheme.primaryColor }}>Al-Tajer Digital</div>
                   </div>
                 )}
-                <div className="branding-accent-bar" style={{ backgroundColor: currentTheme.primaryColor }} />
               </div>
+              {currentSlide?.category && (
+                <div className="category-pill" style={{ backgroundColor: `${currentTheme.primaryColor}15`, color: currentTheme.primaryColor }}>
+                  {currentSlide.category}
+                </div>
+              )}
             </div>
 
             {/* Content Body */}
-            <div className="content-section">
-              <h1 className="slide-title">
-                {currentSlide?.title}
-              </h1>
-              <div className="slide-subtitle-container">
-                 <div className="slide-subtitle-bar" style={{ backgroundColor: currentTheme.primaryColor }} />
-                 <p className="slide-subtitle">
+            <div className="content-section-modern">
+              <div className="title-wrapper">
+                <div className="title-accent-line" style={{ backgroundColor: currentTheme.primaryColor }} />
+                <h1 className="slide-title-modern">
+                  {currentSlide?.title}
+                </h1>
+              </div>
+              <div className="slide-subtitle-container-modern">
+                 <p className="slide-subtitle-modern">
                    {currentSlide?.subtitle}
                  </p>
               </div>
+              {currentSlide?.description && (
+                <div className="description-pill">
+                  <span className="description-text">{currentSlide.description}</span>
+                </div>
+              )}
             </div>
 
             {/* Footer */}
-            <div className="footer-section">
-              <div className="footer-card">
-                <div className="flex items-center gap-4">
-                   <div className="slide-counter" style={{ color: currentTheme.primaryColor }}>
-                      {String(currentSlideIndex + 1).padStart(2, '0')}
-                      <span className="slide-counter-separator">/</span>
-                      <span className="slide-counter-total">{String(slides.length).padStart(2, '0')}</span>
+            <div className="footer-section-modern">
+              <div className="footer-card-modern">
+                <div className="footer-info">
+                   <div className="slide-counter-modern">
+                      <span className="slide-counter-current" style={{ color: currentTheme.primaryColor }}>{String(currentSlideIndex + 1).padStart(2, '0')}</span>
+                      <span className="slide-counter-separator-modern">من</span>
+                      <span className="slide-counter-total-modern">{String(slides.length).padStart(2, '0')}</span>
                    </div>
+                </div>
+                <div className="footer-brand">
+                  <span className="footer-brand-text">منصة التاجر الرقمية</span>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Footer Bar */}
-            <div className="footer-bar">
-              <div className="footer-bar-text-container">
-                <span className="footer-bar-right">منصة المستثمر</span>
-              </div>
-              <div className="footer-bar-text-container">
-                <span className="footer-bar-left">al_investor.com</span>
+            {/* Bottom Branding Bar */}
+            <div className="footer-bar-modern">
+              <div className="footer-bar-content">
+                <span className="footer-bar-right-modern">tajer.digital</span>
+                <div className="footer-bar-divider" style={{ backgroundColor: currentTheme.primaryColor }} />
+                <span className="footer-bar-left-modern">© 2025 جميع الحقوق محفوظة</span>
               </div>
             </div>
-
-            {/* Cinematic Overlay */}
-            <div className="cinematic-overlay" />
           </div>
         </div>
 
